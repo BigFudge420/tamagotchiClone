@@ -6,6 +6,7 @@
 #include "babySkeletonSprite.h"
 #include "flowerSprite.h"
 #include "rtcModule.h"
+#include "flowerProgression.h"
 
 void setup()
 {
@@ -34,7 +35,9 @@ void loop()
     break;
 
   case NEW_GAME:
-    if (debounce(backPin) || debounce(selectPin))
+    flowerProgression();
+  
+    if (debounce(backPin))
     {
       tone(buzzerPin, 300, 100);
       screen = MAIN_MENU;
@@ -42,7 +45,14 @@ void loop()
       break;
     }
 
-    if (millis() - frameStarted > frameDuration)
+    if (debounce(selectPin))
+    {
+      waterFlower();
+      tone(buzzerPin, 300, 100);
+      break;
+    }
+
+    if (millis() - frameStarted > frameDuration && flowerHealth > 0)
     {
       const unsigned char* framePtr = (const unsigned char*)pgm_read_ptr(&flowerBitmap_allArray[frame]);
       drawSprite(framePtr);

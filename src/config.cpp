@@ -6,6 +6,7 @@ bool screenChanged = true;
 bool songPlaying = false;
 uint8_t selected = 0;
 uint8_t frame = 0;
+uint8_t flowerHealth = 5;
 unsigned long frameStarted = 0;
 
 int freeRAM()

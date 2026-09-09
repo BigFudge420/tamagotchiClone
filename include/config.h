@@ -21,6 +21,7 @@ constexpr uint8_t OLED_ADDRESS = 0x3C;
 
 // --- Animation & Timing Configurations ---
 constexpr unsigned long frameDuration = 500;
+constexpr uint32_t flowerDecayCooldown = 5; 
 
 // --- Global State Variables ---
 extern Screen screen;
