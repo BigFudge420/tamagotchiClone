@@ -8,13 +8,14 @@ void rtcSetup()
 {
     rtc.Begin();
     RtcDateTime compiled = RtcDateTime(__DATE__, __TIME__);
+    RtcDateTime now = rtc.GetDateTime();
 
     if (rtc.GetIsWriteProtected())
     {
         rtc.SetIsWriteProtected(false);
     }
 
-    if (!rtc.IsDateTimeValid())
+    if (!rtc.IsDateTimeValid() || now < compiled)
     {
         Serial.println(F("RTC lost confidence in the DateTime! (Power lost)"));
         rtc.SetDateTime(compiled);
