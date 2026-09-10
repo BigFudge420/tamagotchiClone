@@ -4,9 +4,7 @@
 #include "state.h"
 #include "screenControls.h"
 #include "babySkeletonSprite.h"
-#include "flowerSprite.h"
 #include "rtcModule.h"
-#include "flowerProgression.h"
 
 void setup()
 {
@@ -35,31 +33,11 @@ void loop()
     break;
 
   case NEW_GAME:
-    flowerProgression();
-  
-    if (debounce(backPin))
-    {
-      tone(buzzerPin, 300, 100);
-      screen = MAIN_MENU;
-      screenChanged = true;
-      break;
-    }
+    handleGame();
+    break;
 
-    if (debounce(selectPin))
-    {
-      waterFlower();
-      tone(buzzerPin, 300, 100);
-      break;
-    }
-
-    if (millis() - frameStarted > frameDuration && flowerHealth > 0)
-    {
-      const unsigned char* framePtr = (const unsigned char*)pgm_read_ptr(&flowerBitmap_allArray[frame]);
-      drawSprite(framePtr);
-      frameStarted = millis();
-
-      frame = (frame + 1) % flowerBitmap_allArray_LEN;
-    }
+  case ACTIONS:
+    handleActions();
     break;
 
   case CLOCK:

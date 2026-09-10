@@ -1,6 +1,11 @@
 #include "config.h"
 #include "oledScreen.h"
 #include "state.h"
+#include "flowerSprite.h"
+#include "flowerProgression.h"
+#include "wateringCanSprite.h"
+
+uint8_t actions = 0;
 
 void handleStartScreen()
 {
@@ -11,13 +16,95 @@ void handleStartScreen()
     }
 
     if (debounce(selectPin) || debounce(fwdPin) || debounce(backPin))
-    {   
+    {
         selected = 0;
         mainMenu();
         noTone(buzzerPin);
         screen = MAIN_MENU;
         screenChanged = true;
         songPlaying = false;
+    }
+}
+
+void handleGame()
+{
+    flowerProgression();
+
+    if ((screenChanged || millis() - frameStarted > frameDuration) && flowerHealth > 0)
+    {
+        const unsigned char *framePtr = (const unsigned char *)pgm_read_ptr(&flowerBitmap_allArray[frame]);
+        drawSprite(framePtr);
+        frameStarted = millis();
+        screenChanged = false;
+
+        frame = (frame + 1) % flowerBitmap_allArray_LEN;
+    }
+
+    if (debounce(fwdPin))
+    {
+        screen = ACTIONS;
+        screenChanged = true;
+        tone(buzzerPin, 400, 100);
+        return;
+    }
+
+    if (debounce(backPin))
+    {
+        tone(buzzerPin, 300, 100);
+        screen = MAIN_MENU;
+        screenChanged = true;
+        return;
+    }
+
+    if (debounce(selectPin))
+    {
+        if (actions == 1)
+        {
+            waterFlower();
+            tone(buzzerPin, 300, 100);
+            return;
+        }
+    }
+}
+
+void handleActions()
+{
+    if (debounce(backPin))
+    {
+        tone(buzzerPin, 300, 100);
+        screen = ACTIONS;
+        screenChanged = true;
+        actions = ((actions - 1) + 2) % 2;
+        return;
+    }
+
+    if (debounce(selectPin))
+    {
+        tone(buzzerPin, 400, 100);
+        screen = NEW_GAME;
+        screenChanged = true;
+        return;
+    }
+    
+    if (debounce(fwdPin))
+    {
+        tone(buzzerPin, 300, 100);
+        screen = ACTIONS;
+        screenChanged = true;
+        actions = (actions + 1) % 2;
+        return;
+    }
+
+    if (screenChanged && actions == 0)
+    {
+        oledUpdate("No action selected", 0, 0, 1);
+        screenChanged = false;
+    }
+
+    if (screenChanged && actions == 1)
+    {
+        drawSprite(wateringCan);
+        screenChanged = false;
     }
 }
 
@@ -31,12 +118,12 @@ void handleMainMenu()
 
     if (digitalRead(fwdPin) == LOW && digitalRead(backPin) == LOW)
     {
-       screen = CLOCK;
-       screenChanged = true;
-       tone(buzzerPin, 400, 100);
-       return;
+        screen = CLOCK;
+        screenChanged = true;
+        tone(buzzerPin, 400, 100);
+        return;
     }
-    
+
     if (debounce(selectPin))
     {
         if (selected == 2)
@@ -75,5 +162,4 @@ void handleMainMenu()
         tone(buzzerPin, 300, 100);
         mainMenu();
     }
-
 }
