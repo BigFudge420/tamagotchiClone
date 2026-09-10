@@ -1,7 +1,7 @@
 # Gremlins - Arduino Tamagotchi Clone
 
 A retro virtual pet handheld console built on the **Arduino Uno (ATmega328P)**. Features an animated 128×64 monochrome OLED display, a DS1302 real-time clock (RTC) for persistent timekeeping, a responsive 3-button control system, and a piezo buzzer for sound effects and intro melodies.
-
+   
 ---
 
 ## 📸 Overview & Features
@@ -9,7 +9,8 @@ A retro virtual pet handheld console built on the **Arduino Uno (ATmega328P)**. 
 * **128×64 OLED Graphics (U8g2):** Utilizes U8g2's single-page buffer (`NONAME_1_HW_I2C`) to keep RAM usage minimal (~128 bytes of screen buffer) on the ATmega328P's 2 KB SRAM.
 * **Animated Sprites:** Non-blocking frame animations (e.g. flower and skeleton sprites) stored efficiently in Flash memory (`PROGMEM`).
 * **Real-Time Clock (DS1302):** Battery-backed real-world date and time tracking with day-of-week calculation.
-* **Interactive Menu System:** State-machine-driven interface with inverse-highlight selection boxes and debounced button handling.
+* **Virtual Pet Care Mechanics:** RTC-based decay progression system where pet health decays over real-world elapsed time and can be restored through care actions.
+* **Interactive Menu & Actions System:** State-machine-driven interface with inverse-highlight selection boxes, debounced button handling, and an in-game Actions menu (including tool equipment like the Watering Can).
 * **Non-Blocking Intro Song & Beeps:** Custom melody playback without freezing display rendering or button inputs.
 * **Resilient I2C Bus Management:** Includes bus recovery clocking (9 SCL pulses + STOP condition) and auto-address detection (`0x3C` / `0x3D`) with safe timeout protection.
 
@@ -51,7 +52,7 @@ A retro virtual pet handheld console built on the **Arduino Uno (ATmega328P)**. 
 * **Forward Button (`D2`):** Moves the selection box down (`New Game` $\rightarrow$ `Load Game` $\rightarrow$ `Back`).
 * **Back Button (`D4`):** Moves the selection box up.
 * **Select Button (`D3`):** Confirms the highlighted choice:
-  * **New Game:** Launches the sprite animation view.
+  * **New Game:** Enters the Pet Gameplay Screen.
   * **Load Game:** Displays the loading prompt.
   * **Back:** Returns to the Start Screen.
 * **Secret Shortcut (Clock Screen):** Press **Forward + Back simultaneously** to open the real-time Clock Screen!
@@ -60,9 +61,30 @@ A retro virtual pet handheld console built on the **Arduino Uno (ATmega328P)**. 
 * Displays real-world date (`DD/MM/YY`), current 24-hour time (`HH:MM:SS`), and day of the week fetched from the DS1302 RTC.
 * Press **Select** or **Back** to return to the Main Menu.
 
-### 4. Animation Screen (New Game)
-* Plays the multi-frame animated pet/sprite sequence using non-blocking delta-time intervals.
-* Press **Select** or **Back** to return to the Main Menu.
+### 4. Pet Game Screen (New Game)
+* Displays animated pet frames using non-blocking delta-time intervals as long as `flowerHealth > 0`.
+* Runs periodic decay checks in the background against the DS1302 RTC unix timestamp (`Unix32Time()`).
+* **Forward Button (`D2`):** Enters the **Actions Menu** to select items/tools.
+* **Select Button (`D3`):** Performs the currently equipped action:
+  * If the **Watering Can** is equipped (`actions == 1`), waters the flower (restores health up to 5 and resets the decay timer).
+* **Back Button (`D4`):** Returns to the Main Menu.
+
+### 5. Actions Menu Screen
+* Cycles through available items and equipment:
+  * **Action 0:** "No action selected"
+  * **Action 1:** Watering Can (renders 128×64 watering can bitmap sprite)
+* **Forward Button (`D2`):** Cycles forward through actions.
+* **Back Button (`D4`):** Cycles backward through actions.
+* **Select Button (`D3`):** Confirms the selected action and returns to the Pet Game Screen.
+
+---
+
+## 🌱 Pet Progression & Decay Mechanics
+
+* **RTC Timekeeping:** Uses `Unix32Time()` from the DS1302 RTC module to calculate elapsed time since `lastWatered`, preserving decay calculation accuracy across loop cycles.
+* **Decay Rate:** `flowerHealth` (max 5) decreases proportionally when `timeElapsed >= flowerDecayCooldown`.
+* **Watering:** Calling `waterFlower()` increases `flowerHealth` (up to a max of 5) and updates `lastWatered` timestamp.
+* **Zero Health State:** When `flowerHealth == 0`, a death notice is rendered on the display.
 
 ---
 
@@ -73,21 +95,25 @@ tamagotchiClone/
 ├── platformio.ini              # PlatformIO build configuration & library dependencies
 ├── include/
 │   ├── config.h                # Hardware pin definitions, screen constants & globals
-│   ├── state.h                 # Screen state machine enum (START, MAIN_MENU, NEW_GAME, CLOCK)
+│   ├── state.h                 # Screen state machine enum (START, MAIN_MENU, NEW_GAME, CLOCK, ACTIONS)
 │   ├── oledScreen.h            # OLED drawing and initialization declarations
-│   ├── screenControls.h        # Input handling and menu navigation logic
+│   ├── screenControls.h        # Input handling, game loop and menu navigation logic
 │   ├── rtcModule.h             # DS1302 real-time clock interface
+│   ├── flowerProgression.h     # Flower decay progression and watering logic declarations
 │   ├── startingSong.h          # Intro tune melody and non-blocking note player
 │   ├── flowerSprite.h          # Animated flower sprite bitmaps (PROGMEM)
+│   ├── wateringCanSprite.h     # Watering can sprite bitmap (PROGMEM)
 │   └── babySkeletonSprite.h    # Baby skeleton sprite bitmaps (PROGMEM)
 └── src/
     ├── main.cpp                # Core Arduino setup() and screen state loop()
     ├── config.cpp              # Global variable definitions & debounce/freeRAM utilities
     ├── oledScreen.cpp          # U8g2 drawing routines, I2C bus recovery & auto-detection
-    ├── screenControls.cpp      # Button actions, screen transitions & menu logic
+    ├── screenControls.cpp      # Button actions, screen transitions, game loop & actions menu
     ├── rtcModule.cpp           # DS1302 hardware initialization and time reading
+    ├── flowerProgression.cpp   # RTC timestamp-based flower decay & watering mechanics
     ├── startingSong.cpp        # Pitch and duration data for non-blocking music playback
     ├── flowerSprite.cpp        # 128x64 bitmap arrays for flower animations
+    ├── wateringCanSprite.cpp   # 128x64 bitmap for watering can sprite
     └── babySkeletonSprite.cpp  # 128x64 bitmap arrays for skeleton animations
 ```
 
