@@ -33,7 +33,7 @@ void handleGame()
     if ((screenChanged || millis() - frameStarted > frameDuration) && flowerHealth > 0)
     {
         const unsigned char *framePtr = (const unsigned char *)pgm_read_ptr(&flowerBitmap_allArray[frame]);
-        drawSprite(framePtr);
+        drawFlowerScreen(framePtr);
         frameStarted = millis();
         screenChanged = false;
 

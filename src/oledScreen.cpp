@@ -214,6 +214,21 @@ void drawSprite(const unsigned char *bitmap)
   } while (display.nextPage());
 }
 
+void drawFlowerScreen(const unsigned char *bitmap)
+{
+  char buffer[50];
+  snprintf(buffer, sizeof(buffer), "Flower Health: %d", flowerHealth);
+
+  display.firstPage();
+  do
+  {
+    display.setDrawColor(1);
+    display.drawXBMP(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, bitmap);
+    display.drawStr(0, 0, buffer);
+  } while (display.nextPage());
+
+}
+
 void clockScreen()
 {
   const RtcDateTime now = getDateTime();

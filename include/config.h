@@ -8,8 +8,8 @@ constexpr uint8_t fwdPin = 2;
 constexpr uint8_t selectPin = 3;
 constexpr uint8_t backPin = 4;
 constexpr uint8_t buzzerPin = 5;
-constexpr uint8_t ioPin = 7;
 constexpr uint8_t sclkPin = 6;
+constexpr uint8_t ioPin = 7;
 constexpr uint8_t rstPin = 8;
 
 
