@@ -103,7 +103,7 @@ void handleActions()
 
     if (screenChanged && actions == 1)
     {
-        drawSprite(wateringCan);
+        drawSprite(wateringCan, WATERING_CAN_X, WATERING_CAN_Y, WATERING_CAN_WIDTH, WATERING_CAN_HEIGHT);
         screenChanged = false;
     }
 }

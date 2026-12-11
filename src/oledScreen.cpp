@@ -3,6 +3,7 @@
 #include <Wire.h>
 #include <U8g2lib.h>
 #include "rtcModule.h"
+#include "flowerSprite.h"
 
 U8G2_SSD1306_128X64_NONAME_1_HW_I2C display(U8G2_R0, U8X8_PIN_NONE);
 
@@ -204,29 +205,28 @@ void oledUpdate(const char *text, int x, int y, uint8_t size)
   } while (display.nextPage());
 }
 
-void drawSprite(const unsigned char *bitmap)
+void drawSprite(const unsigned char *bitmap, uint8_t x, uint8_t y, uint8_t w, uint8_t h)
 {
   display.firstPage();
   do
   {
     display.setDrawColor(1);
-    display.drawXBMP(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, bitmap);
+    display.drawXBMP(x, y, w, h, bitmap);
   } while (display.nextPage());
 }
 
 void drawFlowerScreen(const unsigned char *bitmap)
 {
-  char buffer[50];
+  char buffer[30];
   snprintf(buffer, sizeof(buffer), "Flower Health: %d", flowerHealth);
 
   display.firstPage();
   do
   {
     display.setDrawColor(1);
-    display.drawXBMP(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, bitmap);
+    display.drawXBMP(FLOWER_X, FLOWER_Y, FLOWER_WIDTH, FLOWER_HEIGHT, bitmap);
     display.drawStr(0, 0, buffer);
   } while (display.nextPage());
-
 }
 
 void clockScreen()
