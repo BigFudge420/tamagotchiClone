@@ -1,8 +1,8 @@
 #pragma once
 #include <avr/pgmspace.h>
 
-constexpr uint8_t FLOWER_WIDTH = 55;
-constexpr uint8_t FLOWER_HEIGHT = 39;
+constexpr uint8_t FLOWER_WIDTH = 27;
+constexpr uint8_t FLOWER_HEIGHT = 38;
 constexpr uint8_t FLOWER_X = 38;
 constexpr uint8_t FLOWER_Y = 14;
 

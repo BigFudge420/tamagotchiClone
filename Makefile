@@ -23,7 +23,7 @@ compile:
 	@arduino-cli compile --build-property "compiler.cpp.extra_flags=-I." --fqbn $(FQBN) .; ret=$$? && rm -f $(SKETCH); exit $$ret;
 
 upload: attatch
-	@echo "Creaated $(SKETCH) file..."
+	@echo "Created $(SKETCH) file..."
 	@touch $(SKETCH)
 	@sleep 1
 	@echo "Compiling and uploading code to $(FQBN) at port $(PORT)..."
