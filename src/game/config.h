@@ -1,7 +1,7 @@
 #pragma once
 #include <Arduino.h>
 #include <stdbool.h>
-#include "state.h"
+#include "./state.h"
 
 // --- Hardware Pin Configurations ---
 constexpr uint8_t fwdPin = 2;

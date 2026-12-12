@@ -1,5 +1,5 @@
 #include <avr/pgmspace.h>
-#include "babySkeletonSprite.h"
+#include "./babySkeletonSprite.h"
 
 // 'babySkeletonFrame0', 16x31px
 const unsigned char babySkeletonFrame0[] PROGMEM = {

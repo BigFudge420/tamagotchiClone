@@ -1,7 +1,7 @@
 #include <Arduino.h>
 #include <avr/pgmspace.h>
-#include "state.h"
-#include "config.h"
+#include "./state.h"
+#include "./config.h"
 
 const int notes[] PROGMEM = {
     392, 494, 587, 784, 659, 523, 392, 0};

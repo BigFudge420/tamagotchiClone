@@ -1,5 +1,5 @@
 #include <RtcDS1302.h>
-#include "config.h"
+#include "../game/config.h"
 
 ThreeWire myWire(ioPin, sclkPin, rstPin);
 RtcDS1302<ThreeWire> rtc(myWire);

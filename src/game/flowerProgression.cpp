@@ -1,8 +1,8 @@
-#include "state.h"
-#include "config.h"
-#include "rtcModule.h"
+#include "./state.h"
+#include "./config.h"
+#include "../hardware/rtcModule.h"
 #include <RtcDS1302.h>
-#include "oledScreen.h"
+#include "../hardware/oledScreen.h"
 
 uint32_t lastWatered = 0;
 

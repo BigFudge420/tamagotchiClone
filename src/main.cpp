@@ -1,10 +1,10 @@
-#include "oledScreen.h"
-#include "config.h"
-#include "startingSong.h"
-#include "state.h"
-#include "screenControls.h"
-#include "babySkeletonSprite.h"
-#include "rtcModule.h"
+#include "./hardware/oledScreen.h"
+#include "./game/config.h"
+#include "./game/startingSong.h"
+#include "./game/state.h"
+#include "./hardware/screenControls.h"
+#include "./sprites/babySkeletonSprite.h"
+#include "./hardware/rtcModule.h"
 
 void setup()
 {

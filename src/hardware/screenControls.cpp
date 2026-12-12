@@ -1,9 +1,9 @@
-#include "config.h"
-#include "oledScreen.h"
-#include "state.h"
-#include "flowerSprite.h"
-#include "flowerProgression.h"
-#include "wateringCanSprite.h"
+#include "../game/config.h"
+#include "./oledScreen.h"
+#include "../game/state.h"
+#include "../sprites/flowerSprite.h"
+#include "../game/flowerProgression.h"
+#include "../sprites/wateringCanSprite.h"
 
 uint8_t actions = 0;
 

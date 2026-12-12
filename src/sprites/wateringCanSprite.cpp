@@ -1,5 +1,5 @@
 #include <avr/pgmspace.h>
-#include "wateringCanSprite.h"
+#include "./wateringCanSprite.h"
 
 // 'watering-can', 51x34px
 const unsigned char wateringCan[] PROGMEM = {

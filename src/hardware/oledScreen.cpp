@@ -1,9 +1,9 @@
-#include "oledScreen.h"
-#include "config.h"
+#include "./oledScreen.h"
+#include "../game/config.h"
 #include <Wire.h>
 #include <U8g2lib.h>
-#include "rtcModule.h"
-#include "flowerSprite.h"
+#include "./rtcModule.h"
+#include "../sprites/flowerSprite.h"
 
 U8G2_SSD1306_128X64_NONAME_1_HW_I2C display(U8G2_R0, U8X8_PIN_NONE);
 

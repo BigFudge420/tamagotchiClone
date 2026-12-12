@@ -1,4 +1,4 @@
-#include "flowerSprite.h"
+#include "./flowerSprite.h"
 #include <avr/pgmspace.h>
 
 // 'flowerFrame0', 55x39px
