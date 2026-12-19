@@ -15,11 +15,11 @@ void handleStartScreen()
         screenChanged = false;
     }
 
-    if (debounce(selectPin) || debounce(fwdPin) || debounce(backPin))
+    if (fwdBtn.pressed || sltBtn.pressed || bckBtn.pressed)
     {
         selected = 0;
         mainMenu();
-        noTone(buzzerPin);
+        noTone(BZR_PIN);
         screen = MAIN_MENU;
         screenChanged = true;
         songPlaying = false;
@@ -30,7 +30,7 @@ void handleGame()
 {
     flowerProgression();
 
-    if ((screenChanged || millis() - frameStarted > frameDuration) && flowerHealth > 0)
+    if ((screenChanged || millis() - frameStarted > FRAME_DURATION) && flowerHealth > 0)
     {
         const unsigned char *framePtr = (const unsigned char *)pgm_read_ptr(&flowerBitmap_allArray[frame]);
         drawFlowerScreen(framePtr);
@@ -40,28 +40,28 @@ void handleGame()
         frame = (frame + 1) % flowerBitmap_allArray_LEN;
     }
 
-    if (debounce(fwdPin))
+    if (fwdBtn.pressed)
     {
         screen = ACTIONS;
         screenChanged = true;
-        tone(buzzerPin, 400, 100);
+        tone(BZR_PIN, 400, 100);
         return;
     }
 
-    if (debounce(backPin))
+    if (bckBtn.pressed)
     {
-        tone(buzzerPin, 300, 100);
+        tone(BZR_PIN, 300, 100);
         screen = MAIN_MENU;
         screenChanged = true;
         return;
     }
 
-    if (debounce(selectPin))
+    if (sltBtn.pressed)
     {
         if (actions == 1)
         {
             waterFlower();
-            tone(buzzerPin, 300, 100);
+            tone(BZR_PIN, 300, 100);
             return;
         }
     }
@@ -69,26 +69,26 @@ void handleGame()
 
 void handleActions()
 {
-    if (debounce(backPin))
+    if (bckBtn.pressed)
     {
-        tone(buzzerPin, 300, 100);
+        tone(BZR_PIN, 300, 100);
         screen = ACTIONS;
         screenChanged = true;
         actions = ((actions - 1) + 2) % 2;
         return;
     }
 
-    if (debounce(selectPin))
+    if (sltBtn.pressed)
     {
-        tone(buzzerPin, 400, 100);
+        tone(BZR_PIN, 400, 100);
         screen = NEW_GAME;
         screenChanged = true;
         return;
     }
     
-    if (debounce(fwdPin))
+    if (fwdBtn.pressed)
     {
-        tone(buzzerPin, 300, 100);
+        tone(BZR_PIN, 300, 100);
         screen = ACTIONS;
         screenChanged = true;
         actions = (actions + 1) % 2;
@@ -116,15 +116,15 @@ void handleMainMenu()
         screenChanged = false;
     }
 
-    if (digitalRead(fwdPin) == LOW && digitalRead(backPin) == LOW)
+    if (bckBtn.stable == LOW && fwdBtn.stable == LOW && (bckBtn.pressed || fwdBtn.pressed))
     {
         screen = CLOCK;
         screenChanged = true;
-        tone(buzzerPin, 400, 100);
+        tone(BZR_PIN, 400, 100);
         return;
     }
 
-    if (debounce(selectPin))
+    if (sltBtn.pressed)
     {
         if (selected == 2)
         {
@@ -142,24 +142,24 @@ void handleMainMenu()
             oledUpdate("Loading game...", 0, 0, 1);
         }
 
-        tone(buzzerPin, 300, 100);
+        tone(BZR_PIN, 300, 100);
         selected = 0;
     }
 
-    if (debounce(fwdPin))
+    if (fwdBtn.pressed)
     {
         selected = (selected + 1) % 3;
 
-        tone(buzzerPin, 300, 100);
+        tone(BZR_PIN, 300, 100);
         mainMenu();
     }
 
-    if (debounce(backPin))
+    if (bckBtn.pressed)
     {
 
         selected = (selected + 2) % 3;
 
-        tone(buzzerPin, 300, 100);
+        tone(BZR_PIN, 300, 100);
         mainMenu();
     }
 }

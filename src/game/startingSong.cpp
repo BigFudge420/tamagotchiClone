@@ -26,7 +26,7 @@ void startingSong()
         int note = pgm_read_word(&notes[0]);
         if (note > 0)
         {
-            tone(buzzerPin, note);
+            tone(BZR_PIN, note);
         }
         songPlaying = true;
         return;
@@ -43,18 +43,18 @@ void startingSong()
         {
             songPlaying = false;
             currentNote = 0;
-            noTone(buzzerPin);
+            noTone(BZR_PIN);
             return;
         }
 
         int note = pgm_read_word(&notes[currentNote]);
         if (note == 0)
         {
-            noTone(buzzerPin);
+            noTone(BZR_PIN);
         }
         else
         {
-            tone(buzzerPin, note);
+            tone(BZR_PIN, note);
         }
     }
 }

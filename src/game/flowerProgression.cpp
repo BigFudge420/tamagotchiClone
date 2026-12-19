@@ -21,7 +21,7 @@ void flowerProgression()
     }
 
     uint32_t timeElapsed = now - lastWatered;
-    uint32_t decaySteps = timeElapsed / flowerDecayCooldown;
+    uint32_t decaySteps = timeElapsed / DECAY_COOLDOWN;
     
     if (decaySteps > 0 && flowerHealth > 0)
     {
@@ -35,7 +35,7 @@ void flowerProgression()
             flowerHealth -= decaySteps;
         }
 
-        lastWatered += decaySteps * flowerDecayCooldown;
+        lastWatered += decaySteps * DECAY_COOLDOWN;
     }
 
     if (flowerHealth == 0) 

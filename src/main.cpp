@@ -8,54 +8,58 @@
 
 void setup()
 {
-  Serial.begin(9600);
+    Serial.begin(9600);
 
-  pinMode(selectPin, INPUT_PULLUP);
-  pinMode(fwdPin, INPUT_PULLUP);
-  pinMode(backPin, INPUT_PULLUP);
-  pinMode(buzzerPin, OUTPUT);
+    pinMode(sltBtn.pin, INPUT_PULLUP);
+    pinMode(fwdBtn.pin, INPUT_PULLUP);
+    pinMode(bckBtn.pin, INPUT_PULLUP);
+    pinMode(BZR_PIN, OUTPUT);
 
-  oledInit();
-  rtcSetup(); 
+    oledInit();
+    rtcSetup(); 
 }
 
 void loop()
 {
-  switch (screen)
-  {
-  case START:
-    startingSong();
-    handleStartScreen();
-    break;
+    updateButton(fwdBtn);
+    updateButton(sltBtn);
+    updateButton(bckBtn);
 
-  case MAIN_MENU:
-    handleMainMenu();
-    break;
-
-  case NEW_GAME:
-    handleGame();
-    break;
-
-  case ACTIONS:
-    handleActions();
-    break;
-
-  case CLOCK:
-    if (debounce(backPin) || debounce(selectPin))
+    switch (screen)
     {
-      tone(buzzerPin, 300, 100);
-      screen = MAIN_MENU;
-      screenChanged = true;
-      break;
-    }
+    case START:
+        startingSong();
+        handleStartScreen();
+        break;
 
-    static unsigned long lastClockTick = 0;
-    if (screenChanged || millis() - lastClockTick > 500)
-    {
-      clockScreen();
-      screenChanged = false;
-      lastClockTick = millis();
+    case MAIN_MENU:
+        handleMainMenu();
+        break;
+
+    case NEW_GAME:
+        handleGame();
+        break;
+
+    case ACTIONS:
+        handleActions();
+        break;
+
+    case CLOCK:
+        if (bckBtn.pressed || sltBtn.pressed)
+        {
+        tone(BZR_PIN, 300, 100);
+        screen = MAIN_MENU;
+        screenChanged = true;
+        break;
+        }
+
+        static unsigned long lastClockTick = 0;
+        if (screenChanged || millis() - lastClockTick > 500)
+        {
+        clockScreen();
+        screenChanged = false;
+        lastClockTick = millis();
+        }
+        break;
     }
-    break;
-  }
 }

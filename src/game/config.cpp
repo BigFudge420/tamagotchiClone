@@ -1,4 +1,6 @@
+#include <Arduino.h>
 #include "./config.h"
+#include "./state.h"
 
 // --- Global Variable Definitions ---
 Screen screen = START;
@@ -8,6 +10,10 @@ uint8_t selected = 0;
 uint8_t frame = 0;
 uint8_t flowerHealth = 5;
 unsigned long frameStarted = 0;
+
+Button fwdBtn{FWD_PIN};
+Button bckBtn{BCK_PIN};
+Button sltBtn{SLT_PIN};
 
 int freeRAM()
 {
@@ -20,22 +26,25 @@ int freeRAM()
                         : (int)__brkval);
 }
 
-bool debounce(uint8_t pin)
+void updateButton(Button& b)
 {
-  static uint8_t lastState[NUM_DIGITAL_PINS] = {
-      HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH,
-      HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH,
-      HIGH, HIGH, HIGH, HIGH
-  };
-  bool stateNow = digitalRead(pin);
+    b.pressed = false;
+    bool raw = digitalRead(b.pin);
 
-  if (lastState[pin] == HIGH && stateNow == LOW)
-  {
-    delay(30);
-    lastState[pin] = stateNow;
-    return true;
-  }
+    if (b.lastRaw != raw)
+    {
+        b.lastRaw = raw;
+        b.changedAt = millis();
+    }
 
-  lastState[pin] = stateNow;
-  return false;
+    if ((millis() - b.changedAt) > DEBOUNCE_MS && raw != b.stable)
+    {
+        b.stable = raw;
+
+        if (b.stable == LOW)
+        {
+            b.pressed = true;
+        }
+    }
 }
+
