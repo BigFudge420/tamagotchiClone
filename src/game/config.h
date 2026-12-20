@@ -1,6 +1,6 @@
 #pragma once
-#include <Arduino.h>
 #include "./state.h"
+#include <Arduino.h>
 
 // --- Hardware Pin Configurations ---
 constexpr uint8_t FWD_PIN = 2;
@@ -15,7 +15,7 @@ constexpr uint8_t OLED_ADDRESS = 0x3C;
 
 // --- Animation & Timing Configurations ---
 constexpr unsigned long FRAME_DURATION = 500;
-constexpr uint32_t DECAY_COOLDOWN = 5; 
+constexpr uint32_t DECAY_COOLDOWN = 5;
 constexpr uint16_t DEBOUNCE_MS = 40;
 
 // --- Global State Variables ---
@@ -31,4 +31,4 @@ extern Button bckBtn;
 
 // --- Utility Functions ---
 int freeRAM();
-void updateButton(Button& b);
+void updateButton(Button &b);

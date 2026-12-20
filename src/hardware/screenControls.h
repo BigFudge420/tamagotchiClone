@@ -1,7 +1,7 @@
 #pragma once
-#include <Arduino.h>
-#include "../game/state.h"
 #include "../game/config.h"
+#include "../game/state.h"
+#include <Arduino.h>
 
 void handleStartScreen();
 void handleMainMenu();

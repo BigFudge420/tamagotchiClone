@@ -1,20 +1,15 @@
 SKETCH := $(notdir $(CURDIR)).ino
 PORT := /dev/ttyUSB0
 FQBN := arduino:avr:uno
-HWID := 1a86:7523
 BAUDRATE := 9600
 
-.PHONY: attatch detatch compile upload monitor clean
+.PHONY: compile upload monitor clean
 
 all: upload
 
-attatch:
-	@echo "Attatching ports to linux wrappers..."
-	@usbipd.exe list | grep -q "$(HWID).*Attached" || usbipd.exe attach --wsl --hardware-id $(HWID)
-
-detatch:
-	@echo "Detatching ports..."
-	-@usbipd.exe detach --hardware-id $(HWID)
+format:
+	@echo "Formatting files..."
+	@clang-format -i src/*.cpp src/**/*.cpp src/**/*.h
 
 compile:
 	@echo "Created $(SKETCH) file..."
@@ -22,7 +17,7 @@ compile:
 	@echo "Compiling..."
 	@arduino-cli compile --build-property "compiler.cpp.extra_flags=-I." --fqbn $(FQBN) .; ret=$$? && rm -f $(SKETCH); exit $$ret;
 
-upload: attatch
+upload:
 	@echo "Created $(SKETCH) file..."
 	@touch $(SKETCH)
 	@sleep 1

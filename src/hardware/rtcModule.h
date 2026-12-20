@@ -1,6 +1,6 @@
 #pragma once
-#include <RtcUtility.h>
 #include <RtcDateTime.h>
+#include <RtcUtility.h>
 
 void rtcSetup();
 RtcDateTime getDateTime();
