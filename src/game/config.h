@@ -1,7 +1,7 @@
 #pragma once
+#include "./state.h"
 #include <Arduino.h>
 #include <stdbool.h>
-#include "./state.h"
 
 // --- Hardware Pin Configurations ---
 constexpr uint8_t fwdPin = 2;
@@ -12,7 +12,6 @@ constexpr uint8_t sclkPin = 6;
 constexpr uint8_t ioPin = 7;
 constexpr uint8_t rstPin = 8;
 
-
 // --- OLED Display Configurations ---
 constexpr uint8_t SCREEN_WIDTH = 128;
 constexpr uint8_t SCREEN_HEIGHT = 64;
@@ -21,7 +20,7 @@ constexpr uint8_t OLED_ADDRESS = 0x3C;
 
 // --- Animation & Timing Configurations ---
 constexpr unsigned long frameDuration = 500;
-constexpr uint32_t flowerDecayCooldown = 5; 
+constexpr uint32_t flowerDecayCooldown = 5;
 
 // --- Global State Variables ---
 extern Screen screen;

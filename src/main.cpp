@@ -1,13 +1,12 @@
-#include "./hardware/oledScreen.h"
 #include "./game/config.h"
 #include "./game/startingSong.h"
 #include "./game/state.h"
+#include "./hardware/oledScreen.h"
+#include "./hardware/rtcModule.h"
 #include "./hardware/screenControls.h"
 #include "./sprites/babySkeletonSprite.h"
-#include "./hardware/rtcModule.h"
 
-void setup()
-{
+void setup() {
   Serial.begin(9600);
 
   pinMode(selectPin, INPUT_PULLUP);
@@ -16,13 +15,11 @@ void setup()
   pinMode(buzzerPin, OUTPUT);
 
   oledInit();
-  rtcSetup(); 
+  rtcSetup();
 }
 
-void loop()
-{
-  switch (screen)
-  {
+void loop() {
+  switch (screen) {
   case START:
     startingSong();
     handleStartScreen();
@@ -41,8 +38,7 @@ void loop()
     break;
 
   case CLOCK:
-    if (debounce(backPin) || debounce(selectPin))
-    {
+    if (debounce(backPin) || debounce(selectPin)) {
       tone(buzzerPin, 300, 100);
       screen = MAIN_MENU;
       screenChanged = true;
@@ -50,8 +46,7 @@ void loop()
     }
 
     static unsigned long lastClockTick = 0;
-    if (screenChanged || millis() - lastClockTick > 500)
-    {
+    if (screenChanged || millis() - lastClockTick > 500) {
       clockScreen();
       screenChanged = false;
       lastClockTick = millis();
