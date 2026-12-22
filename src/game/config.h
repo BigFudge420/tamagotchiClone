@@ -19,16 +19,9 @@ constexpr uint32_t DECAY_COOLDOWN = 5;
 constexpr uint16_t DEBOUNCE_MS = 40;
 
 // --- Global State Variables ---
-extern Screen screen;
-extern bool screenChanged;
 extern bool songPlaying;
-extern uint8_t selected;
 extern uint8_t frame;
 extern unsigned long frameStarted;
-extern Button fwdBtn;
-extern Button sltBtn;
-extern Button bckBtn;
 
 // --- Utility Functions ---
 int freeRAM();
-void updateButton(Button &b);

@@ -1,6 +1,6 @@
 #pragma once
-#include <Arduino.h>
 #include <avr/pgmspace.h>
+#include <stdint.h>
 
 constexpr uint8_t SKELETON_WIDTH = 16;
 constexpr uint8_t SKELETON_HEIGHT = 31;

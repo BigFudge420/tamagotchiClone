@@ -1,60 +1,56 @@
 #include "./game/config.h"
+#include "./game/screenControls.h"
 #include "./game/startingSong.h"
 #include "./game/state.h"
 #include "./hardware/oledScreen.h"
 #include "./hardware/rtcModule.h"
-#include "./hardware/screenControls.h"
-#include "./sprites/babySkeletonSprite.h"
+#include "./hardware/button.h"
+#include "./hardware/buzzer.h"
 
 void setup() {
-  Serial.begin(9600);
+    Serial.begin(9600);
 
-  pinMode(sltBtn.pin, INPUT_PULLUP);
-  pinMode(fwdBtn.pin, INPUT_PULLUP);
-  pinMode(bckBtn.pin, INPUT_PULLUP);
-  pinMode(BZR_PIN, OUTPUT);
+    initButtons();
+    initBuzzer();
 
-  oledInit();
-  rtcSetup();
+    oledInit();
+    rtcSetup();
 }
 
 void loop() {
-  updateButton(fwdBtn);
-  updateButton(sltBtn);
-  updateButton(bckBtn);
+    updateAllButtons();
 
-  switch (screen) {
-  case START:
-    startingSong();
-    handleStartScreen();
-    break;
+    switch (getScreen()) {
+    case Screen::START:
+        startingSong();
+        handleStartScreen();
+        break;
 
-  case MAIN_MENU:
-    handleMainMenu();
-    break;
+    case Screen::MAIN_MENU:
+        handleMainMenu();
+        break;
 
-  case NEW_GAME:
-    handleGame();
-    break;
+    case Screen::NEW_GAME:
+        handleGame();
+        break;
 
-  case ACTIONS:
-    handleActions();
-    break;
+    case Screen::ACTIONS:
+        handleActions();
+        break;
 
-  case CLOCK:
-    if (bckBtn.pressed || sltBtn.pressed) {
-      tone(BZR_PIN, 300, 100);
-      screen = MAIN_MENU;
-      screenChanged = true;
-      break;
+    case Screen::CLOCK:
+        if (bckBtn.pressed || sltBtn.pressed) {
+            toneLow();
+            screenTransition(Screen::MAIN_MENU);
+            break;
+        }
+
+        static unsigned long lastClockTick = 0;
+        if (getStale() || millis() - lastClockTick > 500) {
+            clockScreen();
+            setStale(false);
+            lastClockTick = millis();
+        }
+        break;
     }
-
-    static unsigned long lastClockTick = 0;
-    if (screenChanged || millis() - lastClockTick > 500) {
-      clockScreen();
-      screenChanged = false;
-      lastClockTick = millis();
-    }
-    break;
-  }
 }

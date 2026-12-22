@@ -3,13 +3,19 @@ PORT := /dev/ttyUSB0
 FQBN := arduino:avr:uno
 BAUDRATE := 9600
 
-.PHONY: compile upload monitor clean
+.PHONY: clean-compile compile upload monitor clean
 
 all: upload
 
 format:
 	@echo "Formatting files..."
 	@clang-format -i src/*.cpp src/**/*.cpp src/**/*.h
+
+clean-compile:
+	@echo "Created $(SKETCH) file..."
+	@touch $(SKETCH)
+	@echo "Compiling cleanly..."
+	@arduino-cli compile --clean  --build-property "compiler.cpp.extra_flags=-I." --fqbn $(FQBN) .; ret=$$? && rm -f $(SKETCH); exit $$ret;
 
 compile:
 	@echo "Created $(SKETCH) file..."
